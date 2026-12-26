@@ -1,0 +1,28 @@
+name: Feature request
+description: Propose an enhancement to soroban-timelock
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - "module:timelock-contract — contracts/timelock/**"
+        - "module:multisig-auth — src/auth/**"
+        - "module:ts-sdk — src/sdk/**"
+        - "module:cli — src/cli/**"
+        - "module:docs-dx — docs/, scripts/, .github/"
+        - "Not sure"
+    validations: { required: true }
+  - type: textarea
+    id: problem
+    attributes: { label: Problem }
+    validations: { required: true }
+  - type: textarea
+    id: what-to-do
+    attributes: { label: What to do }
+    validations: { required: true }
+  - type: textarea
+    id: acceptance
+    attributes: { label: Acceptance criteria }
+    validations: { required: true }

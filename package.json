@@ -1,0 +1,43 @@
+{
+  "name": "@soroban-relay-labs/soroban-timelock",
+  "version": "0.1.0",
+  "description": "On-chain Soroban governance timelock & M-of-N multisig kit with a TypeScript SDK and WASM hash-verifying CLI.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "soroban-timelock": "./dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/**/*.test.js",
+    "lint": "node scripts/lint.mjs",
+    "docs:check": "node scripts/check-doc-links.mjs",
+    "setup": "node scripts/setup.mjs",
+    "contract:format": "cargo fmt --all -- --check",
+    "contract:test": "cargo test -p soroban-timelock",
+    "contract:build": "cargo build -p soroban-timelock --target wasm32-unknown-unknown --release"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/soroban-relay-labs/soroban-timelock.git"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^12.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

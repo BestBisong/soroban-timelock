@@ -1,0 +1,15 @@
+"module:timelock-contract":
+  - changed-files:
+      - any-glob-to-any-file: ["contracts/timelock/**", "Cargo.toml", "Cargo.lock"]
+"module:multisig-auth":
+  - changed-files:
+      - any-glob-to-any-file: ["src/auth/**"]
+"module:ts-sdk":
+  - changed-files:
+      - any-glob-to-any-file: ["src/sdk/**", "src/index.ts"]
+"module:cli":
+  - changed-files:
+      - any-glob-to-any-file: ["src/cli/**"]
+"module:docs-dx":
+  - changed-files:
+      - any-glob-to-any-file: ["docs/**", "scripts/**", ".github/**", ".devcontainer/**"]
