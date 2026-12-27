@@ -299,6 +299,26 @@ mod test {
     }
 
     #[test]
+    fn get_proposal_returns_proposal_not_found_for_missing_id() {
+        let env = Env::default();
+        env.mock_all_auths();
+        let contract_id = env.register(TimelockContract, ());
+        let client = TimelockContractClient::new(&env, &contract_id);
+
+        let o1 = Address::generate(&env);
+        let target = Address::generate(&env);
+        client.init(&vec![&env, o1.clone()], &1, &60);
+        client.propose(&o1, &target, &Symbol::new(&env, "upgrade"), &60, &None);
+
+        // Proposal 0 exists; 99 was never created.
+        assert_eq!(client.get_proposal(&0).id, 0);
+        assert_eq!(
+            client.try_get_proposal(&99),
+            Err(Ok(Error::ProposalNotFound))
+        );
+    }
+
+    #[test]
     fn init_rejects_invalid_threshold() {
         let env = Env::default();
         env.mock_all_auths();

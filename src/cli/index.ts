@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkDelayWindow, computeApprovalQuorum, validateOwners } from "../auth/quorum.js";
-import { computeWasmHash, verifyWasmHash } from "../sdk/wasm.js";
+import { computeWasmHash, isValidWasmBinary, verifyWasmHash } from "../sdk/wasm.js";
 
 function getFlag(args: string[], name: string): string | undefined {
   const idx = args.indexOf(name);
@@ -11,13 +11,24 @@ function getFlag(args: string[], name: string): string | undefined {
   return args[idx + 1];
 }
 
+/** Reads a WASM file, or returns undefined (exit code 2) when it lacks the \0asm header and --allow-any is not set. */
+function readWasm(file: string, allowAny: boolean): Uint8Array | undefined {
+  const bytes = fs.readFileSync(file);
+  if (!allowAny && !isValidWasmBinary(bytes)) {
+    console.error(`"${file}" is not a WASM binary (missing \\0asm header). Pass --allow-any to hash it anyway.`);
+    process.exitCode = 2;
+    return undefined;
+  }
+  return bytes;
+}
+
 function usage(): string {
   return [
     "soroban-timelock — Multisig & WASM upgrade hash verifier for TimelockContract",
     "",
     "Commands:",
-    "  hash <wasmFile>",
-    "  verify <wasmFile> <expectedSha256Hex>",
+    "  hash <wasmFile> [--allow-any]",
+    "  verify <wasmFile> <expectedSha256Hex> [--allow-any]",
     "  check-quorum --owners <addr1,addr2> --threshold <n> --approvals <n>",
     "  check-delay --created <unix> --eta <unix> --min-delay <secs> [--now <unix>]",
   ].join("\n");
@@ -36,25 +47,31 @@ function main(): void {
     return;
   }
 
+  const allowAny = rest.includes("--allow-any");
+  const positional = rest.filter((arg) => arg !== "--allow-any");
+
   if (command === "hash") {
-    const file = rest[0];
+    const file = positional[0];
     if (!file || !fs.existsSync(file)) {
       console.error("Provide an existing path to a .wasm file.");
       process.exitCode = 2;
       return;
     }
-    console.log(computeWasmHash(fs.readFileSync(file)));
+    const bytes = readWasm(file, allowAny);
+    if (bytes) console.log(computeWasmHash(bytes));
     return;
   }
 
   if (command === "verify") {
-    const [file, expected] = rest;
+    const [file, expected] = positional;
     if (!file || !expected || !fs.existsSync(file)) {
-      console.error("Usage: soroban-timelock verify <wasmFile> <expectedSha256Hex>");
+      console.error("Usage: soroban-timelock verify <wasmFile> <expectedSha256Hex> [--allow-any]");
       process.exitCode = 2;
       return;
     }
-    const res = verifyWasmHash(fs.readFileSync(file), expected);
+    const bytes = readWasm(file, allowAny);
+    if (!bytes) return;
+    const res = verifyWasmHash(bytes, expected);
     console.log(JSON.stringify(res, null, 2));
     if (!res.match) process.exitCode = 1;
     return;

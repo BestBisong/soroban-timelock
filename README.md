@@ -23,7 +23,7 @@
                           └── execute(executor, proposal_id)   [quorum & eta met]
 
   Off-chain tooling (src/)
-     ├── src/auth/quorum.ts  (validateOwners, computeApprovalQuorum, checkDelayWindow)
+     ├── src/auth/quorum.ts  (validateOwners, dedupeOwners, computeApprovalQuorum, checkDelayWindow)
      ├── src/sdk/wasm.ts     (computeWasmHash, verifyWasmHash, buildTimelockProposalArgs)
      └── src/cli/index.ts    (hash | verify | check-quorum | check-delay)
 ```
@@ -81,6 +81,6 @@ See [docs/configuration.md](docs/configuration.md) for full details.
 
 ## Documentation & Community
 
-- [Documentation Index](docs/README.md) — [Install](docs/install.md) · [Configuration](docs/configuration.md) · [Architecture](docs/architecture.md) · [Troubleshooting](docs/troubleshooting.md)
+- [Documentation Index](docs/README.md) — [Install](docs/install.md) · [Configuration](docs/configuration.md) · [Testnet deployment](docs/testnet-deploy.md) · [Architecture](docs/architecture.md) · [Troubleshooting](docs/troubleshooting.md)
 - [ISSUES.md](ISSUES.md) — Scoped backlog mirrored 1:1 to GitHub issues
 - [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [CHANGELOG.md](CHANGELOG.md) · [LICENSE](LICENSE) (Apache-2.0)

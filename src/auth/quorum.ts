@@ -40,6 +40,14 @@ export function validateOwners(owners: string[], threshold: number): { valid: bo
 }
 
 /**
+ * Returns the owners with exact duplicates removed, keeping the first occurrence of each in order.
+ * Does not validate addresses; pass the result to validateOwners.
+ */
+export function dedupeOwners(owners: string[]): string[] {
+  return [...new Set(owners)];
+}
+
+/**
  * Computes whether a proposal has reached multisig approval quorum.
  */
 export function computeApprovalQuorum(approvals: number, threshold: number): QuorumStatus {

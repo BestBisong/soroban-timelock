@@ -2,6 +2,7 @@
 
 - [Installation](install.md)
 - [Configuration](configuration.md)
+- [Deploying to Testnet](testnet-deploy.md)
 - [Architecture](architecture.md)
 - [Troubleshooting](troubleshooting.md)
 
